@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vũ Trụ Hiệu Ứng Hạt Thượng Hạng</title>
+<style>
+/* Nền động chuyển màu ma mị kết hợp hiệu ứng chiều sâu */
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 50%, #1a103c, #0a0616, #020107);
+  background-size: 200% 200%;
+  animation: pulseSpace 12s ease-in-out infinite;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+@keyframes pulseSpace {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Khung tương tác kính mờ cao cấp siêu mịn */
+.playground {
+  width: 920px;
+  height: 570px;
+  background: rgba(15, 12, 28, 0.45);
+  position: relative;
+  border-radius: 32px;
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  box-shadow: 
+    0 40px 100px rgba(0, 0, 0, 0.8), 
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    0 0 40px rgba(106, 17, 203, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Tiêu đề hướng dẫn hiệu ứng Typography phát sáng */
+.instruction {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+  text-align: center;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Khung chứa các nút bấm */
+.button-container {
+  display: flex;
+  gap: 35px;
+  z-index: 10;
+}
+
+/* Siêu nút bấm 3D phong cách Thủy tinh phát sáng (Glass-Neon) */
+.btn-emoji {
+  width: 80px;
+  height: 80px;
+  font-size: 36px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 
+    0 15px 35px rgba(0,0,0,0.5),
+    inset 0 2px 4px rgba(255,255,255,0.1);
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tia sáng quét ngang qua thân nút khi hover (Shimmer Effect) */
+.btn-emoji::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-25deg);
+  transition: none;
+}
+.btn-emoji:hover::before {
+  left: 150%;
+  transition: left 0.8s ease-in-out;
+}
+
+/* Đổ bóng quầng sáng mịn riêng biệt cho từng nút */
+#money:hover { background: rgba(255, 215, 0, 0.08); border-color: rgba(255, 215, 0, 0.6); box-shadow: 0 0 30px rgba(255, 215, 0, 0.25), translateY(-8px); transform: scale(1.15); }
+#toy:hover { background: rgba(255, 105, 180, 0.08); border-color: rgba(255, 105, 180, 0.6); box-shadow: 0 0 30px rgba(255, 105, 180, 0.25), translateY(-8px); transform: scale(1.15); }
+#tech:hover { background: rgba(0, 191, 255, 0.08); border-color: rgba(0, 191, 255, 0.6); box-shadow: 0 0 30px rgba(0, 191, 255, 0.25), translateY(-8px); transform: scale(1.15); }
+#book:hover { background: rgba(50, 205, 50, 0.08); border-color: rgba(50, 205, 50, 0.6); box-shadow: 0 0 30px rgba(50, 205, 50, 0.25), translateY(-8px); transform: scale(1.15); }
+
+.btn-emoji:active { transform: scale(0.9) !important; }
+
+/* Trạng thái KÍCH HOẠT SIÊU NEON 3D */
+#money.active { background: radial-gradient(circle at 30% 30%, #ffee77, #ffd700); box-shadow: 0 0 40px #ffd700, inset 0 -4px 10px rgba(0,0,0,0.2); border-color: #ffd700; }
+#toy.active { background: radial-gradient(circle at 30% 30%, #ff99cc, #ff69b4); box-shadow: 0 0 40px #ff69b4, inset 0 -4px 10px rgba(0,0,0,0.2); border-color: #ff69b4; }
+#tech.active { background: radial-gradient(circle at 30% 30%, #66d9ff, #00bfff); box-shadow: 0 0 40px #00bfff, inset 0 -4px 10px rgba(0,0,0,0.2); border-color: #00bfff; }
+#book.active { background: radial-gradient(circle at 30% 30%, #77ff77, #32cd32); box-shadow: 0 0 40px #32cd32, inset 0 -4px 10px rgba(0,0,0,0.2); border-color: #32cd32; }
+
+/* Các hạt hiệu ứng lấp lánh có đổ bóng chiều sâu */
+.particle {
+  position: absolute;
+  font-size: 28px;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+/* Sóng năng lượng hình tròn khi click */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: rippleEffect 0.6s cubic-bezier(0.1, 0.8, 0.3, 1);
+  pointer-events: none;
+}
+@keyframes rippleEffect {
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+/* Hoạt ảnh mưa hạt đung đưa trong không khí (Wobble Physics) */
+@keyframes rainFall {
+  0% { transform: translateY(-50px) translateX(0) rotate(0deg) scale(0.4); opacity: 0; }
+  10% { opacity: 1; transform: translateY(40px) translateX(10px) rotate(20deg) scale(1); }
+  50% { transform: translateY(280px) translateX(-15px) rotate(180deg) scale(1.05); }
+  85% { opacity: 1; }
+  100% { transform: translateY(630px) translateX(15px) rotate(360deg) scale(0.7); opacity: 0; }
+}
+
+/* Hoạt ảnh đuôi chuột văng hình vòng cung mềm mại */
+@keyframes trailFall {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1.3); opacity: 1; filter: brightness(1.3); }
+  100% { transform: translate(var(--mx), var(--my)) rotate(var(--mr)) scale(0.5); opacity: 0; filter: blur(1.5px); }
+}
+</style>
+</head>
+<body>
+
+<div class="playground" id="zone" onmousemove="handleMouseMove(event)">
+  <div class="instruction" id="text-guide">Nhấn vào một viên ngọc để khởi động dòng chảy ma thuật ✨</div>
+  
+  <div class="button-container">
+    <button class="btn-emoji" id="money" onclick="activateEffect('money', event)">💰</button>
+    <button class="btn-emoji" id="toy" onclick="activateEffect('toy', event)">🧸</button>
+    <button class="btn-emoji" id="tech" onclick="activateEffect('tech', event)">📱</button>
+    <button class="btn-emoji" id="book" onclick="activateEffect('book', event)">📖</button>
+  </div>
+</div>
+
+<script>
+let activeType = null;
+let continuousRainInterval = null;
+
+const effectConfig = {
+  money: { icon: '💰', pool: ['💵', '💶', '💷'], glow: '#ffd700' },
+  toy: { icon: '🧸', pool: ['🪁', '🎈', '🔫', '🃏'], glow: '#ff69b4' },
+  tech: { icon: '📱', pool: ['💻', '🎧', '⌚', '📷', '📺'], glow: '#00bfff' },
+  book: { icon: '📖', pool: ['📗', '📘', '📙', '📔', '📕', '📒'], glow: '#32cd32' }
+};
+
+function spawnSingleRainParticle(type) {
+  if (activeType !== type) return;
+  const zone = document.getElementById('zone');
+  const items = effectConfig[type].pool;
+  
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.textContent = items[Math.floor(Math.random() * items.length)];
+  p.style.left = `${Math.random() * 860 + 30}px`;
+  p.style.top = `0px`;
+  
+  // Tạo vận tốc rơi và độ lắc lư đan xen nhau tạo nét tự nhiên kỹ thuật cao
+  const speed = Math.random() * 1.4 + 1.8;
+  p.style.animation = `rainFall ${speed}s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`;
+  
+  zone.appendChild(p);
+  setTimeout(() => p.remove(), speed * 1000);
+}
+
+function activateEffect(type, event) {
+  const btn = event.currentTarget;
+  
+  // Sóng kích hoạt phản hồi xúc giác thị giác (Ripple)
+  const ripple = document.createElement('span');
+  ripple.classList.add('ripple');
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+
+  if (continuousRainInterval) {
+    clearInterval(continuousRainInterval);
+    continuousRainInterval = null;
+  }
+
+  document.querySelectorAll('.btn-emoji').forEach(b => b.classList.remove('active'));
+  
+  if (activeType === type) {
+    activeType = null;
+    const guide = document.getElementById('text-guide');
+    guide.textContent = "Nhấn vào một viên ngọc để khởi động dòng chảy ma thuật ✨";
+    guide.style.color = "#ffffff";
+    guide.style.textShadow = "0 0 20px rgba(255, 255, 255, 0.4)";
+    return;
+  }
+  
+  activeType = type;
+  btn.classList.add('active');
+  
+  const guide = document.getElementById('text-guide');
+  guide.textContent = `Vũ trụ hạt đang tuôn đổ! Hãy lướt nhẹ con trỏ chuột nào... 💫`;
+  guide.style.color = effectConfig[type].glow;
+  guide.style.textShadow = `0 0 25px ${effectConfig[type].glow}`;
+  
+  // Đợt phun hạt cấp tập đầu tiên
+  for (let i = 0; i < 25; i++) {
+    spawnSingleRainParticle(type);
+  }
+  
+  // Vòng lặp duy trì mưa bất tận, đẩy nhịp lên 75ms để hạt dày đặc lộng lẫy hơn
+  continuousRainInterval = setInterval(() => {
+    if (activeType === type) {
+      spawnSingleRainParticle(type);
+      if(Math.random() > 0.4) spawnSingleRainParticle(type);
+    }
+  }, 75);
+}
+
+function handleMouseMove(event) {
+  if (!activeType) return;
+  
+  const zone = document.getElementById('zone');
+  const rect = zone.getBoundingClientRect();
+  
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  
+  if (x >= 0 && x <= 920 && y >= 0 && y <= 570) {
+    const trailNode = document.createElement('div');
+    trailNode.classList.add('particle');
+    trailNode.textContent = effectConfig[activeType].icon;
+    trailNode.style.left = `${x - 14}px`;
+    trailNode.style.top = `${y - 14}px`;
+    
+    // Thuật toán văng hạt vật lý mềm mại theo đuôi chuột
+    const fallTargetY = 570 - y;
+    const driftHorizontalX = Math.random() * 80 - 40; 
+    const angleRotation = Math.random() * 360;
+    
+    trailNode.style.setProperty('--mx', `${driftHorizontalX}px`);
+    trailNode.style.setProperty('--my', `${fallTargetY}px`);
+    trailNode.style.setProperty('--mr', `${angleRotation}deg`);
+    
+    const durationTime = Math.random() * 0.3 + 0.6;
+    trailNode.style.animation = `trailFall ${durationTime}s cubic-bezier(0.165, 0.84, 0.44, 1) forwards`;
+    
+    zone.appendChild(trailNode);
+setTimeout(() => trailNode.remove(), durationTime * 1000);}}
